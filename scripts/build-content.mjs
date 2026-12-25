@@ -39,7 +39,7 @@ await writeFile(outputFile, `${JSON.stringify({ posts }, null, 2)}\n`);
 await rm(distributionDirectory, { recursive: true, force: true });
 await mkdir(distributionDirectory, { recursive: true });
 
-const ignored = new Set(['.git', 'dist', 'node_modules', 'scripts', 'README.md', 'package.json', 'package-lock.json', 'netlify.toml']);
+const ignored = new Set(['.git', 'dist', 'node_modules', 'scripts', 'README.md', 'package.json', 'package-lock.json', 'netlify.toml', 'functions']);
 for (const entry of await readdir(root, { withFileTypes: true })) {
   if (ignored.has(entry.name)) continue;
   await cp(path.join(root, entry.name), path.join(distributionDirectory, entry.name), { recursive: true });
