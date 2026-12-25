@@ -1,5 +1,6 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: ronnelcodes/teejayedeloach
   branch: main
 
 site_url: https://teejayedeloach.com
