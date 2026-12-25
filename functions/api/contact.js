@@ -7,7 +7,7 @@ export async function onRequestPost({ request, env }) {
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) return new Response("Invalid email",{status:400});
   if(env.TURNSTILE_SECRET_KEY){
     const v=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:form.get("cf-turnstile-response")||""})}).then(r=>r.json()).catch(()=>({success:false}));
-    if(!v.success) return new Response("Verification failed",{status:400});
+    if(!v.success) return new Response("Verification failed: "+JSON.stringify(v["error-codes"]||[]),{status:400});
   }
   await env.CONTACT_DB.prepare(`CREATE TABLE IF NOT EXISTS teejaye_contact (
     id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL,
